@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #1b1310;
+  --color-maroon-deep: #3d0c11;
+  --color-maroon: #6e0f1f;
+  --color-maroon-bright: #8c1828;
+  --color-gold: #c9a14a;
+  --color-gold-bright: #e8c766;
+  --color-gold-pale: #d8c08a;
+  --color-cream: #f4ecd8;
+  --color-cream-dim: #ece1c6;
+  --font-display: var(--font-marcellus);
+  --font-serif: var(--font-cormorant);
+  --font-body: var(--font-jost);
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-maroon-deep: var(--color-maroon-deep);
+  --color-maroon: var(--color-maroon);
+  --color-maroon-bright: var(--color-maroon-bright);
+  --color-gold: var(--color-gold);
+  --color-gold-bright: var(--color-gold-bright);
+  --color-gold-pale: var(--color-gold-pale);
+  --color-cream: var(--color-cream);
+  --color-cream-dim: var(--color-cream-dim);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+  --font-body: var(--font-body);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-maroon-deep);
+}
+
+/* Jaali lattice background pattern */
+.jaali-bg {
+  background-image: radial-gradient(circle at 1px 1px, rgba(201, 161, 74, 0.35) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.jaali-border {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201,161,74,0.18) 0, rgba(201,161,74,0.18) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(-45deg, rgba(201,161,74,0.18) 0, rgba(201,161,74,0.18) 1px, transparent 1px, transparent 12px);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--color-gold-bright);
+  outline-offset: 3px;
+}
+
+@keyframes seal-stamp {
+  0% { transform: scale(1.4) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(0.96) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.animate-seal {
+  animation: seal-stamp 0.7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes rise-fade {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise {
+  animation: rise-fade 0.8s ease both;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 999px;
+}

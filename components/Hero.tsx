@@ -68,7 +68,7 @@ export function Hero() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-7 py-3.5 text-sm tracking-wide text-cream hover:border-gold-bright hover:text-gold-bright transition-colors"
           >
-            <MessageCircle className="w-4 h-4" />
+            <img src="/images/whatsapp.png" alt="WhatsApp" className="w-4 h-4 object-contain" />
             WhatsApp Us
           </a>
           <a

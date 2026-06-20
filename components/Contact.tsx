@@ -25,7 +25,7 @@ export function Contact() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-gold-bright text-maroon-deep font-semibold px-8 py-4 text-sm tracking-wide hover:bg-cream transition-colors w-full sm:w-auto justify-center"
           >
-            <MessageCircle className="w-4 h-4" />
+            <img src="/images/whatsapp.png" alt="WhatsApp" className="w-5 h-5 object-contain" />
             Message on WhatsApp
           </a>
           <a
@@ -49,13 +49,16 @@ export function Contact() {
               </p>
             </div>
           </div>
-          <div className="flex items-start gap-3 rounded-xl border border-gold/20 bg-maroon/30 px-5 py-4">
-            <MapPin className="w-4 h-4 text-gold-bright mt-0.5 flex-shrink-0" />
+          <div className="flex items-center gap-3 rounded-xl border border-gold/20 bg-maroon/30 px-5 py-4">
+            <MapPin className="w-4 h-4 text-gold-bright flex-shrink-0" />
             <div>
-              <p className="text-sm text-cream-dim/90 font-medium mb-0.5">
+              <p className="text-sm text-cream-dim/90 font-medium mb-1.5">
                 Also Available On
               </p>
-              <p className="text-xs text-cream-dim/60">Swiggy &amp; Zomato</p>
+              <div className="flex items-center gap-3.5">
+                <img src="/images/swiggy.png" alt="Swiggy" className="h-6 object-contain" />
+                <img src="/images/zomato.png" alt="Zomato" className="h-6 object-contain" />
+              </div>
             </div>
           </div>
         </div>
@@ -66,10 +69,38 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-cream-dim/60 py-8">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-        <p>© {new Date().getFullYear()} Rajputana Darbar — Monthly Tiffin Center</p>
-        <p className="tracking-wide">Good Food · Good Mood</p>
+    <footer className="bg-ink text-cream-dim/60 py-12 border-t border-gold/10">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="flex flex-col items-center md:items-start gap-2">
+          <p
+            className="text-sm font-display text-cream font-medium tracking-wide"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Rajputana <span className="text-gold-bright">Darbar</span>
+          </p>
+          <p className="text-xs text-cream-dim/40">
+            © {new Date().getFullYear()} Rajputana Darbar. All rights reserved.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs text-cream-dim/75 font-medium">
+          <a href="/privacy-policy" className="hover:text-gold-bright transition-colors">
+            Privacy Policy
+          </a>
+          <a href="/terms-and-conditions" className="hover:text-gold-bright transition-colors">
+            Terms & Conditions
+          </a>
+          <a href="/refund-policy" className="hover:text-gold-bright transition-colors">
+            Refund & Cancellation
+          </a>
+          <a href="/#contact" className="hover:text-gold-bright transition-colors">
+            Contact Us
+          </a>
+        </div>
+
+        <p className="text-xs tracking-wider text-gold-pale/40 italic">
+          Good Food · Good Mood
+        </p>
       </div>
     </footer>
   );

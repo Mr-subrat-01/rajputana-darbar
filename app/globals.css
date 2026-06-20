@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+html {
+  font-size: 14px;
+}
+
 :root {
   --color-ink: #1b1310;
   --color-maroon-deep: #3d0c11;
@@ -41,7 +45,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -62,32 +69,53 @@ body {
 
 .jaali-border {
   background-image:
-    repeating-linear-gradient(45deg, rgba(201,161,74,0.18) 0, rgba(201,161,74,0.18) 1px, transparent 1px, transparent 12px),
-    repeating-linear-gradient(-45deg, rgba(201,161,74,0.18) 0, rgba(201,161,74,0.18) 1px, transparent 1px, transparent 12px);
+    repeating-linear-gradient(45deg, rgba(201, 161, 74, 0.18) 0, rgba(201, 161, 74, 0.18) 1px, transparent 1px, transparent 12px),
+    repeating-linear-gradient(-45deg, rgba(201, 161, 74, 0.18) 0, rgba(201, 161, 74, 0.18) 1px, transparent 1px, transparent 12px);
 }
 
 .text-balance {
   text-wrap: balance;
 }
 
-a:focus-visible, button:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid var(--color-gold-bright);
   outline-offset: 3px;
 }
 
 @keyframes seal-stamp {
-  0% { transform: scale(1.4) rotate(-8deg); opacity: 0; }
-  60% { transform: scale(0.96) rotate(2deg); opacity: 1; }
-  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  0% {
+    transform: scale(1.4) rotate(-8deg);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(0.96) rotate(2deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
 }
+
 .animate-seal {
-  animation: seal-stamp 0.7s cubic-bezier(.2,.8,.2,1) both;
+  animation: seal-stamp 0.7s cubic-bezier(.2, .8, .2, 1) both;
 }
 
 @keyframes rise-fade {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
 .animate-rise {
   animation: rise-fade 0.8s ease both;
 }
@@ -95,6 +123,7 @@ a:focus-visible, button:focus-visible {
 .scrollbar-thin::-webkit-scrollbar {
   height: 6px;
 }
+
 .scrollbar-thin::-webkit-scrollbar-thumb {
   background: var(--color-gold);
   border-radius: 999px;

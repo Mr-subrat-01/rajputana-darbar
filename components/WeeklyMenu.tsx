@@ -42,11 +42,10 @@ export function WeeklyMenu() {
               <button
                 key={p}
                 onClick={() => setPlan(p)}
-                className={`px-5 sm:px-6 py-2 rounded-full text-sm tracking-wide capitalize transition-colors ${
-                  plan === p
-                    ? "bg-maroon-deep text-cream"
-                    : "text-maroon-deep/70 hover:text-maroon-deep"
-                }`}
+                className={`px-5 sm:px-6 py-2 rounded-full text-sm tracking-wide capitalize transition-colors ${plan === p
+                  ? "bg-maroon-deep text-cream"
+                  : "text-maroon-deep/70 hover:text-maroon-deep"
+                  }`}
               >
                 {p} plan
               </button>
@@ -55,7 +54,7 @@ export function WeeklyMenu() {
         </div>
 
         {/* day selector - court calendar strip */}
-        <div className="flex gap-2 overflow-x-auto scrollbar-thin pb-3 mb-8 sm:justify-center">
+        <div className="flex gap-2 overflow-x-auto scrollbar-thin pt-3 pb-3 mb-8 sm:justify-center">
           {weekMenu.map((d, i) => {
             const isActive = i === activeIdx;
             const isToday = i === todayIdx;
@@ -63,22 +62,20 @@ export function WeeklyMenu() {
               <button
                 key={d.day}
                 onClick={() => setActiveIdx(i)}
-                className={`relative flex-shrink-0 px-4 sm:px-5 py-3 rounded-xl border text-sm transition-all duration-200 ${
-                  isActive
-                    ? "bg-maroon-deep border-maroon-deep text-cream shadow-[0_6px_18px_rgba(61,12,17,0.25)] scale-[1.03]"
-                    : "bg-white/70 border-maroon/15 text-maroon-deep hover:border-gold"
-                }`}
+                className={`relative flex-shrink-0 px-4 sm:px-5 py-3 rounded-xl border text-sm transition-all duration-200 ${isActive
+                  ? "bg-maroon-deep border-maroon-deep text-cream shadow-[0_6px_18px_rgba(61,12,17,0.25)] scale-[1.03]"
+                  : "bg-white/70 border-maroon/15 text-maroon-deep hover:border-gold"
+                  }`}
               >
                 <span className="block font-medium tracking-wide">
                   {d.short}
                 </span>
                 {isToday && (
                   <span
-                    className={`absolute -top-2 left-1/2 -translate-x-1/2 text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                      isActive
-                        ? "bg-gold-bright text-maroon-deep"
-                        : "bg-maroon-deep text-gold-bright"
-                    }`}
+                    className={`absolute -top-2 left-1/2 -translate-x-1/2 text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full ${isActive
+                      ? "bg-gold-bright text-maroon-deep"
+                      : "bg-maroon-deep text-gold-bright"
+                      }`}
                   >
                     Today
                   </span>

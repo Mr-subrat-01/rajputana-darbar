@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { UtensilsCrossed, Moon } from "lucide-react";
+import { UtensilsCrossed, Moon, ExternalLink } from "lucide-react";
 import { weekMenu } from "@/lib/menu-data";
 import { JaaliDivider } from "./Motifs";
 
@@ -18,6 +18,8 @@ export function WeeklyMenu() {
 
   const active = weekMenu[activeIdx];
   const meal = active[plan];
+
+  const menuImgSrc = plan === "premium" ? "/images/menus/premium-weekly-menu.jpeg" : "/images/menus/normal-weekly-menu.jpeg";
 
   return (
     <section id="menu" className="relative bg-cream py-20 sm:py-28">
@@ -58,37 +60,32 @@ export function WeeklyMenu() {
           {weekMenu.map((d, i) => {
             const isActive = i === activeIdx;
             const isToday = i === todayIdx;
+
             return (
               <button
                 key={d.day}
                 onClick={() => setActiveIdx(i)}
-                className={`relative flex-shrink-0 px-4 sm:px-5 py-3 rounded-xl border text-sm transition-all duration-200 ${isActive
-                  ? "bg-maroon-deep border-maroon-deep text-cream shadow-[0_6px_18px_rgba(61,12,17,0.25)] scale-[1.03]"
-                  : "bg-white/70 border-maroon/15 text-maroon-deep hover:border-gold"
-                  }`}
+                className={`relative px-6 py-3 rounded-xl text-sm font-medium tracking-wide transition-all duration-300 min-w-[70px] ${
+                  isActive
+                    ? "bg-maroon-deep text-cream shadow-md"
+                    : "bg-white/60 text-maroon hover:bg-white hover:text-maroon-deep border border-maroon/10"
+                }`}
               >
-                <span className="block font-medium tracking-wide">
-                  {d.short}
-                </span>
                 {isToday && (
-                  <span
-                    className={`absolute -top-2 left-1/2 -translate-x-1/2 text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full ${isActive
-                      ? "bg-gold-bright text-maroon-deep"
-                      : "bg-maroon-deep text-gold-bright"
-                      }`}
-                  >
+                  <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-gold text-maroon-deep text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full font-bold shadow-sm whitespace-nowrap">
                     Today
                   </span>
                 )}
+                {d.day.substring(0, 3)}
               </button>
             );
           })}
         </div>
 
-        {/* active day spotlight */}
-        <div className="relative rounded-2xl border border-gold/30 bg-maroon-deep text-cream overflow-hidden">
-          <div className="absolute inset-0 jaali-bg opacity-[0.15] pointer-events-none" />
-          <div className="relative px-6 sm:px-10 py-9 sm:py-12">
+        {/* active day's menu card detail */}
+        <div className="relative rounded-3xl border border-gold bg-maroon-deep p-6 sm:p-10 shadow-2xl text-cream overflow-hidden">
+          <div className="absolute inset-0 jaali-bg opacity-10 pointer-events-none" />
+          <div className="relative">
             <h3
               className="font-display text-2xl sm:text-3xl text-gold-bright mb-1"
               style={{ fontFamily: "var(--font-display)" }}
@@ -99,49 +96,76 @@ export function WeeklyMenu() {
               {plan === "premium" ? "Premium Darbar Thali" : "Normal Darbar Thali"}
             </p>
 
-            <div className="grid sm:grid-cols-2 gap-8">
-              <div>
-                <div className="flex items-center gap-2 mb-3 text-gold-pale">
-                  <UtensilsCrossed className="w-4 h-4" />
-                  <span className="text-sm uppercase tracking-wider">Lunch</span>
+            <div className="grid lg:grid-cols-3 gap-8 items-start">
+              <div className="lg:col-span-2 grid sm:grid-cols-2 gap-8">
+                <div>
+                  <div className="flex items-center gap-2 mb-3 text-gold-pale">
+                    <UtensilsCrossed className="w-4 h-4" />
+                    <span className="text-sm uppercase tracking-wider">Lunch</span>
+                  </div>
+                  <ul className="space-y-2">
+                    {meal.lunch.map((item) => (
+                      <li
+                        key={item}
+                        className="text-cream-dim text-[15px] sm:text-base leading-snug flex gap-2"
+                      >
+                        <span className="text-gold-bright">•</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-2">
-                  {meal.lunch.map((item) => (
-                    <li
-                      key={item}
-                      className="text-cream-dim text-[15px] sm:text-base leading-snug flex gap-2"
-                    >
-                      <span className="text-gold-bright">•</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+
+                <div>
+                  <div className="flex items-center gap-2 mb-3 text-gold-pale">
+                    <Moon className="w-4 h-4" />
+                    <span className="text-sm uppercase tracking-wider">Dinner</span>
+                  </div>
+                  <ul className="space-y-2">
+                    {meal.dinner.map((item) => (
+                      <li
+                        key={item}
+                        className="text-cream-dim text-[15px] sm:text-base leading-snug flex gap-2"
+                      >
+                        <span className="text-gold-bright">•</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
-              <div>
-                <div className="flex items-center gap-2 mb-3 text-gold-pale">
-                  <Moon className="w-4 h-4" />
-                  <span className="text-sm uppercase tracking-wider">Dinner</span>
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-gold/30 bg-maroon/20 shadow-inner group">
+                <img
+                  src="/images/rajasthani_thali.png"
+                  alt="Thali of the Day"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep/80 via-transparent to-transparent flex items-end p-4">
+                  <p className="text-xs uppercase tracking-widest text-gold-bright font-semibold">
+                    Thali of the Day
+                  </p>
                 </div>
-                <ul className="space-y-2">
-                  {meal.dinner.map((item) => (
-                    <li
-                      key={item}
-                      className="text-cream-dim text-[15px] sm:text-base leading-snug flex gap-2"
-                    >
-                      <span className="text-gold-bright">•</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
           </div>
         </div>
 
-        <p className="text-center text-xs sm:text-sm text-maroon-deep/60 mt-6 tracking-wide">
+        <p className="text-center text-xs sm:text-sm text-maroon-deep font-semibold mt-6 tracking-wide">
           Lunch 12:00 PM – 1:30 PM &nbsp;·&nbsp; Dinner 7:00 PM – 8:30 PM
         </p>
+
+        <div className="flex justify-center mt-4">
+          <a
+            href={menuImgSrc}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-maroon-deep/30 px-5 py-2 text-sm text-maroon-deep hover:bg-maroon-deep hover:text-cream transition-all duration-300 shadow-sm font-medium"
+          >
+            <ExternalLink className="w-4 h-4" />
+            View Full Menu Card
+          </a>
+        </div>
       </div>
     </section>
   );

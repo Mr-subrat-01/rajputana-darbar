@@ -1,4 +1,4 @@
-import { Phone, MessageCircle, Clock, MapPin } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
 import { Crest, JaaliDivider } from "./Motifs";
 
 export function Contact() {
@@ -18,22 +18,15 @@ export function Contact() {
         </h2>
         <JaaliDivider className="w-40 h-5 text-gold mx-auto mb-10" />
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+        <div className="flex items-center justify-center mb-10">
           <a
             href="https://wa.me/919785605663"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-gold-bright text-maroon-deep font-semibold px-8 py-4 text-sm tracking-wide hover:bg-cream transition-colors w-full sm:w-auto justify-center"
+            className="inline-flex items-center gap-2 rounded-full bg-gold-bright text-maroon-deep font-semibold px-8 py-4 text-sm tracking-wide hover:bg-cream transition-colors w-full sm:w-auto justify-center shadow-lg"
           >
             <img src="/images/whatsapp.png" alt="WhatsApp" className="w-5 h-5 object-contain" />
             Message on WhatsApp
-          </a>
-          <a
-            href="tel:9785605663"
-            className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-8 py-4 text-sm tracking-wide hover:border-gold-bright hover:text-gold-bright transition-colors w-full sm:w-auto justify-center"
-          >
-            <Phone className="w-4 h-4" />
-            9785605663
           </a>
         </div>
 

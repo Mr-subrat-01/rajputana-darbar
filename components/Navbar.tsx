@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Crest } from "./Motifs";
 
 const links = [
@@ -72,11 +72,13 @@ export function Navbar() {
         </nav>
 
         <a
-          href="tel:9785605663"
+          href="https://wa.me/919785605663"
+          target="_blank"
+          rel="noopener noreferrer"
           className="hidden md:inline-flex items-center gap-2 rounded-full border border-gold/60 px-4 py-2 text-sm text-gold-bright hover:bg-gold hover:text-maroon-deep transition-colors"
         >
-          <Phone className="w-3.5 h-3.5" />
-          9785605663
+          <img src="/images/whatsapp.png" alt="WhatsApp" className="w-3.5 h-3.5 object-contain" />
+          WhatsApp Us
         </a>
 
         <button
@@ -106,14 +108,8 @@ export function Navbar() {
               </a>
             ))}
             <div className="w-24 h-px bg-gold/30 my-2" />
-            <a
-              href="tel:9785605663"
-              className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-6 py-3 text-gold-bright text-lg hover:bg-gold hover:text-maroon-deep transition-all duration-300"
-            >
-              <Phone className="w-4 h-4" /> 9785605663
-            </a>
 
-            <div className="flex items-center gap-5 mt-4 bg-white/5 px-5 py-2.5 rounded-2xl border border-white/10 shadow-inner">
+            <div className="flex items-center gap-5 mt-2 bg-white/5 px-5 py-2.5 rounded-2xl border border-white/10 shadow-inner">
               <a href="https://wa.me/919785605663" target="_blank" rel="noopener noreferrer" className="hover:scale-105 transition-transform active:scale-95">
                 <img src="/images/whatsapp.png" alt="WhatsApp" className="h-6 object-contain" />
               </a>

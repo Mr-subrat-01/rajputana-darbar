@@ -1,4 +1,6 @@
-import { Check } from "lucide-react";
+"use client";
+
+import { Check, ExternalLink } from "lucide-react";
 import { JaaliDivider } from "./Motifs";
 
 const normalIncludes = [
@@ -26,29 +28,38 @@ export function Plans() {
             Choose Your Seal
           </p>
           <h2
-            className="font-display text-3xl sm:text-5xl mb-4"
+            className="font-display text-3xl sm:text-5xl text-gold-bright mb-4"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Monthly Meal Plans
+            Monthly Tiffin Subscription
           </h2>
           <JaaliDivider className="w-40 h-5 text-gold mx-auto" />
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-stretch max-w-4xl mx-auto">
           {/* Normal */}
-          <div className="relative rounded-2xl border border-gold/30 bg-maroon/40 p-8 sm:p-10 flex flex-col">
-            <span className="uppercase text-xs tracking-[0.3em] text-gold-pale mb-4">
+          <div className="relative rounded-2xl border border-gold/30 bg-maroon/40 p-8 sm:p-10 flex flex-col group transition-all duration-300 hover:border-gold/60">
+            <span className="uppercase text-xs tracking-[0.35em] text-gold-pale/75 mb-4">
               Normal
             </span>
             <div className="flex items-baseline gap-1 mb-1">
               <span
-                className="font-display text-5xl sm:text-6xl text-cream"
+                className="font-display text-5xl sm:text-6xl text-gold-bright"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 ₹3500
               </span>
             </div>
-            <p className="text-cream-dim/70 text-sm mb-7">per month</p>
+            <p className="text-gold-pale/50 text-sm mb-5">per month</p>
+
+            <div className="relative h-36 sm:h-40 rounded-xl overflow-hidden mb-6 border border-gold/20 bg-maroon-deep/50">
+              <img
+                src="/images/normal_plan.png"
+                alt="Normal Plan Thali"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep/90 to-transparent" />
+            </div>
 
             <ul className="space-y-3 mb-8 flex-1">
               {normalIncludes.map((item) => (
@@ -67,10 +78,19 @@ export function Plans() {
             >
               Choose Normal
             </a>
+            <a
+              href="/images/menus/normal-weekly-menu.jpeg"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 justify-center text-xs text-gold-pale hover:text-gold-bright underline mt-4 tracking-wide uppercase transition-colors"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              View Full Menu Card
+            </a>
           </div>
 
           {/* Premium - featured */}
-          <div className="relative rounded-2xl border-2 border-gold-bright bg-gold-bright text-maroon-deep p-8 sm:p-10 flex flex-col shadow-[0_18px_50px_rgba(0,0,0,0.3)]">
+          <div className="relative rounded-2xl border-2 border-gold-bright bg-gold-bright text-maroon-deep p-8 sm:p-10 flex flex-col group shadow-[0_18px_50px_rgba(0,0,0,0.3)]">
             <span className="absolute -top-3 right-6 bg-maroon-deep text-gold-bright text-[10px] uppercase tracking-[0.25em] px-3 py-1 rounded-full">
               Most Loved
             </span>
@@ -85,7 +105,16 @@ export function Plans() {
                 ₹4000
               </span>
             </div>
-            <p className="text-maroon-deep/70 text-sm mb-7">per month</p>
+            <p className="text-maroon-deep/70 text-sm mb-5">per month</p>
+
+            <div className="relative h-36 sm:h-40 rounded-xl overflow-hidden mb-6 border border-maroon-deep/20 bg-gold-bright/35">
+              <img
+                src="/images/premium_plan.png"
+                alt="Premium Plan Thali"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-gold-bright/90 to-transparent" />
+            </div>
 
             <ul className="space-y-3 mb-8 flex-1">
               {premiumIncludes.map((item) => (
@@ -103,6 +132,15 @@ export function Plans() {
               className="text-center rounded-full bg-maroon-deep text-cream px-6 py-3 text-sm tracking-wide hover:bg-ink transition-colors"
             >
               Choose Premium
+            </a>
+            <a
+              href="/images/menus/premium-weekly-menu.jpeg"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 justify-center text-xs text-maroon hover:text-maroon-deep underline mt-4 tracking-wide uppercase transition-colors"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              View Full Menu Card
             </a>
           </div>
         </div>

@@ -1,4 +1,3 @@
-import { Phone, MessageCircle } from "lucide-react";
 import { Crest, CornerFlourish } from "./Motifs";
 
 export function Hero() {
@@ -70,13 +69,6 @@ export function Hero() {
           >
             <img src="/images/whatsapp.png" alt="WhatsApp" className="w-4 h-4 object-contain" />
             WhatsApp Us
-          </a>
-          <a
-            href="tel:9785605663"
-            className="inline-flex items-center gap-2 text-sm tracking-wide text-cream-dim hover:text-gold-bright transition-colors"
-          >
-            <Phone className="w-4 h-4" />
-            9785605663
           </a>
         </div>
       </div>
